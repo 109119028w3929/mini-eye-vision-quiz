@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Vision Quiz - World Sight Day</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f0f8ff;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .quiz-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .question {
+            font-size: 18px;
+            margin: 15px 0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #2c3e50;
+            border-radius: 6px;
+            background: #ecf0f1;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .options button:hover {
+            background: #2c3e50;
+            color: #fff;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        /* Vision Test special text */
+        .vision-text {
+            font-size: 12px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>👀 Mini Vision Quiz</h1>
+    <p>Test your knowledge and awareness for World Sight Day</p>
+
+    <div class="quiz-box">
+        <div id="quiz"></div>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "1. How often should you get your eyes checked?",
+                options: ["Every 2 years", "Only when you have a problem", "Every 10 years"],
+                correct: 0
+            },
+            {
+                question: "2. What vitamin is especially good for eye health?",
+                options: ["Vitamin A", "Vitamin D", "Vitamin K"],
+                correct: 0
+            },
+            {
+                question: "3. Can you read this text? (Mini Vision Test)",
+                options: ["Yes, I can read it", "No, it's too small"],
+                correct: 0,
+                vision: true
+            },
+            {
+                question: "4. What is the 20-20-20 rule?",
+                options: [
+                    "Look 20 feet away every 20 minutes for 20 seconds",
+                    "Sleep for 20 hours after 20 minutes of screen time",
+                    "Eat 20 carrots every 20 days"
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        const quiz = document.getElementById("quiz");
+        const result = document.getElementById("result");
+
+        function loadQuestion() {
+            if (currentQ < quizData.length) {
+                const q = quizData[currentQ];
+                quiz.innerHTML = `
+          <div class="question">${q.question}</div>
+          ${q.vision ? '<div class="vision-text">This is small text for vision check.</div>' : ""}
+          <div class="options">
+            ${q.options.map((opt, i) => `<button onclick="checkAnswer(${i})">${opt}</button>`).join("")}
+          </div>
+        `;
+            } else {
+                quiz.style.display = "none";
+                result.innerHTML = `🎉 You scored ${score} out of ${quizData.length}!`;
+            }
+        }
+
+        function checkAnswer(selected) {
+            if (selected === quizData[currentQ].correct) {
+                score++;
+            }
+            currentQ++;
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+
+</html>
